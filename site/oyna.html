@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oyun | PictoBlox Oyunlarımız</title>
+<link rel="icon" href="simge.svg">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body class="oynat">
+<main>
+  <a class="geri" id="geri" href="./">Tüm öğrenciler</a>
+  <h1 id="ad">Oyun</h1>
+  <div id="cerceve">
+    <div class="cubuk">
+      <button id="baslat" class="dugme ana" disabled><span class="bayrak" aria-hidden="true"></span>Başlat</button>
+      <button id="dur" class="dugme" disabled>Durdur</button>
+      <button id="tam" class="dugme">Tam ekran</button>
+    </div>
+    <div id="sahne">
+      <div id="oyun"></div>
+      <button id="perde" disabled><span class="bayrak" aria-hidden="true"></span><span id="durum" role="status">Oyun yükleniyor…</span></button>
+    </div>
+    <div id="tuslar"></div>
+  </div>
+  <a id="indir" class="dugme" hidden>PictoBlox dosyasını indir</a>
+</main>
+<script src="motor/oynatici.js"></script>
+<script src="oyna.js"></script>
+</body>
+</html>

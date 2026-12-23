@@ -1,0 +1,3 @@
+[build]
+  command = "node olustur.js"
+  publish = "yayin"

@@ -41,7 +41,6 @@ async function ac() {
   $('geri').textContent = `${ogr.ad} oyunları`;
   $('geri').href = `./#${ogr.id}`;
   const yol = `oyunlar/${ogr.id}/${oyun.id}.sb3`;
-  Object.assign($('indir'), { href: yol, download: oyun.dosya, hidden: false });
 
   const s = new Scaffolding.Scaffolding();
   s.setup();
@@ -75,4 +74,4 @@ function tamYap(acik) {
 }
 document.addEventListener('fullscreenchange', () => tamYap(Boolean(document.fullscreenElement)));
 
-ac().catch((h) => { console.error(h); hata('Oyun açılamadı. Dosyayı indirip PictoBlox ile açabilirsin.'); });
+ac().catch((h) => { console.error(h); hata('Oyun açılamadı. Sayfayı yenileyip tekrar dene.'); });

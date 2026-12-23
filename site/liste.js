@@ -37,8 +37,7 @@ function ogrenciSayfasi(o, i) {
         oge('a', { href: git, tabindex: '-1', 'aria-hidden': 'true' }, kapak(o, g)),
         oge('h2', {}, g.ad),
         oge('div', { class: 'dugmeler' },
-          oge('a', { class: 'dugme ana', href: git, 'aria-label': `${g.ad} oyna` }, 'Oyna'),
-          oge('a', { class: 'dugme', href: `oyunlar/${o.id}/${g.id}.sb3`, download: g.dosya, 'aria-label': `${g.ad} indir` }, 'İndir')));
+          oge('a', { class: 'dugme ana', href: git, 'aria-label': `${g.ad} oyna` }, 'Oyna')));
     })),
   ];
 }

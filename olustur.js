@@ -22,7 +22,7 @@ const baslik = (s) => s.replace(/(\p{Ll})(\p{Lu})/gu, '$1 $2').replace(/[_-]+/g,
   .split(/\s+/).map((k) => k[0].toLocaleUpperCase('tr') + k.slice(1).toLocaleLowerCase('tr')).join(' ');
 
 // "oyunlarımCansu" gibi klasör adlarından yalnızca "Cansu" kalır.
-const ogrenciAdi = (s) => baslik(s.trim().replace(/^oyunlarım[\s_-]*/i, '') || s);
+const ogrenciAdi = (s) => baslik(s.trim().replace(/^oyunlar[ıi]m[\s_-]*/iu, '') || s);
 
 const klasorOku = (p) => fs.readdirSync(p, { withFileTypes: true }).filter((e) => !e.name.startsWith('.'));
 
@@ -93,7 +93,7 @@ for (const klasor of klasorOku(OYUNLAR).filter((e) => e.isDirectory())) {
     const isim = dosya.replace(/\.sb3$/i, '');
     const buf = fs.readFileSync(path.join(OYUNLAR, klasor.name, e.name));
     const oid = benzersiz(slug(baslik(isim)), oyunSluglari);
-    const oyun = { id: oid, ad: baslik(isim), dosya, kapak: 0, tuslar: [] };
+    const oyun = { id: oid, ad: baslik(isim), kapak: 0, tuslar: [] };
     try {
       const icerik = zipAc(buf);
       const proje = JSON.parse(icerik['project.json']().toString('utf8'));

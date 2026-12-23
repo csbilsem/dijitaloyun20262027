@@ -67,7 +67,6 @@ button:disabled { opacity: .55; cursor: default; }
 #perde:disabled { opacity: 1; cursor: default; }
 #perde .bayrak { font-size: 3.5rem; color: #5fdc86; }
 #perde:disabled .bayrak { display: none; }
-#indir { margin-top: 1.25rem; }
 #tuslar { display: none; }
 @media (any-pointer: coarse) {
   #tuslar:not(:empty) { display: grid; grid-template-columns: repeat(3, 72px); justify-content: center; gap: .5rem; margin-top: 1rem; }

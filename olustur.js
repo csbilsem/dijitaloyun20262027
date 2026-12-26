@@ -18,11 +18,11 @@ const benzersiz = (ad, kullanilan) => {
   return s;
 };
 
-const baslik = (s) => s.replace(/(\p{Ll})(\p{Lu})/gu, '$1 $2').replace(/[_-]+/g, ' ').trim()
+const baslik = (s) => s.replace(/(\p{Ll})(\p{Lu})/gu, '$1 $2').replace(/[_-]+/g, ' ').replace(/[\s.]+$/, '').trim()
   .split(/\s+/).map((k) => k[0].toLocaleUpperCase('tr') + k.slice(1).toLocaleLowerCase('tr')).join(' ');
 
 // "oyunlarımCansu" gibi klasör adlarından yalnızca "Cansu" kalır.
-const ogrenciAdi = (s) => baslik(s.trim().replace(/^oyunlar[ıi]m[\s_-]*/iu, '') || s);
+const ogrenciAdi = (s) => baslik(s.trim().replace(/^oyunlar([ıi]m)?[\s_-]*/iu, '') || s);
 
 const klasorOku = (p) => fs.readdirSync(p, { withFileTypes: true }).filter((e) => !e.name.startsWith('.'));
 

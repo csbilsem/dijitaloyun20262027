@@ -93,7 +93,9 @@ for (const klasor of klasorOku(OYUNLAR).filter((e) => e.isDirectory())) {
     const isim = dosya.replace(/\.sb3$/i, '');
     const buf = fs.readFileSync(path.join(OYUNLAR, klasor.name, e.name));
     const oid = benzersiz(slug(baslik(isim)), oyunSluglari);
-    const oyun = { id: oid, ad: baslik(isim), kapak: 0, tuslar: [] };
+    // Aynı adlı ikinci oyun "Balon 2" olur.
+    const sira = oid.slice(slug(baslik(isim)).length + 1);
+    const oyun = { id: oid, ad: sira ? `${baslik(isim)} ${sira}` : baslik(isim), kapak: 0, tuslar: [] };
     try {
       const icerik = zipAc(buf);
       const proje = JSON.parse(icerik['project.json']().toString('utf8'));
